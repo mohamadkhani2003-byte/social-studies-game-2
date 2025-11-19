@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>بازی مطالعات اجتماعی</title>
+<style>
+body { font-family: sans-serif; background:#eef2f3; text-align:center; }
+.card { background:white; padding:20px; margin:40px auto; width:350px; border-radius:15px; box-shadow:0 0 10px #999; }
+.btn { padding:10px 20px; background:#4CAF50; color:white; border:none; border-radius:10px; margin-top:15px; cursor:pointer; }
+.icon { font-size:40px; }
+</style>
+</head>
+<body>
+<div class="card">
+<div class="icon">[Icon]</div>
+<h2>سوال مرحله <span id="level">1</span></h2>
+<p id="question">...</p>
+<input id="answer" placeholder="جواب را وارد کن">
+<button class="btn" onclick="check()">ثبت</button>
+<p id="result"></p>
+</div>
+
+<script>
+const questions = [
+"تعریف کشور چیست؟",
+"دو وظیفه حکومت را نام ببر.",
+"قانون اساسی چه نقشی دارد؟",
+"منابع طبیعی یعنی چه؟",
+"چرا محیط زیست مهم است؟",
+"حقوق شهروندی چیست؟",
+"سه قاره را نام ببر.",
+"وظیفه شهرداری چیست؟",
+"تعاون یعنی چه؟",
+"اقتصاد چیست؟",
+"فرهنگ چیست؟",
+"هویت ملی چیست؟",
+"نقشه چه اطلاعاتی می‌دهد؟",
+"جمعیت چیست؟",
+"مهاجرت یعنی چه؟",
+"ارتباطات چه نقشی دارند؟",
+"کاربرد اینترنت چیست؟",
+"آب و هوا چیست؟",
+"تمدن چیست؟",
+"چرا روستاها تشکیل شدند؟"
+];
+
+let level=0;
+
+function load(){
+ document.getElementById("question").innerText = questions[level];
+ document.getElementById("level").innerText = level+1;
+}
+
+function check(){
+ const r=document.getElementById("result");
+ r.innerText="پاسخ ثبت شد. مرحله بعد...";
+ level++;
+ if(level>=questions.length){ r.innerText="پایان بازی."; return; }
+ load();
+}
+
+load();
+</script>
+</body>
+</html>
